@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.svg?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512x512.svg?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.svg?v=2">
-<title>AA Signature Homes — Design &amp; Build | Your Home. Your Vision. Our Signature.</title><meta name="description" content="AA Signature Homes is a premium UK design-and-build company for home renovations, extensions, loft conversions, kitchens, bathrooms and full home refurbishments. DESIGN • BUILD • TRANSFORM.">
+<title>AA Signature Homes — Design &amp; Build</title><meta name="description" content="AA Signature Homes is a premium UK design-and-build company for home renovations, extensions, loft conversions, kitchens, bathrooms and full home refurbishments. DESIGN • BUILD • TRANSFORM.">
 <link rel="preload" as="image" href="assets/ba-before.svg"><link rel="preload" as="image" href="assets/ba-after.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
@@ -953,8 +953,8 @@ section{padding:84px 0 10px}
    Avatar images (96x96) by index: 1 3xbiGngtHHtxy1R8xdWdYu7JU,
    2 xlZoyYKZBraaSEhx1jX84mVE9c, 3 4zH0XK2LRzAIXaCgMFJmj1cPHdE,
    4 1OEshWULZsxXYcPrSF14KOp5E, 5 u9xzyK75Dar76ZoenXkdQnSrzQ —
-   downloaded as assets/testi-avatar1..5.svg; large images
-   downloaded at 1000x1058 as assets/testi-img1..5.svg.
+   downloaded as assets/testi-avatar1..5.png; large images
+   downloaded at 1000x1058 as assets/testi-img1..5.png.
    Verification: testi-img1.png is md5-identical to the
    previously bundled assets/testi.svg, and testi-avatar2..5
    are md5-identical to the previously bundled avatar1..4.png
@@ -1424,7 +1424,7 @@ footer{background:#090909;color:#fff;display:flex;flex-direction:row;align-items
 .foot-contact{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;width:min-content;flex:none}
 .foot-videowrap{width:302px;height:192px;flex:none;position:relative}
 .foot-videowrap video{width:100%;height:100%;display:block;object-fit:cover;border-radius:20px;background:rgb(34,34,34)}
-.foot-logocopy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;width:100%}
+.foot-logocopy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;width:100%}
 .foot-logo{width:100%;flex:none}
 .foot-logo img{width:100%;height:auto;display:block}
 .foot-textrow{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;width:100%}
@@ -2028,8 +2028,9 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
    pointer, double-arrow icon, badges premium). Whole slider is the
    drag surface, so pointer everywhere on it, grabbing while dragging
    (.ba-dragging toggled in the slider JS; drag/keyboard mechanics
-   unchanged). Handle: champagne disc, obsidian double chevrons
-   (<< >>), champagne divider line full height. Badges: obsidian
+   unchanged). Handle: champagne disc, obsidian double-arrow icon
+   (top arrow right, bottom arrow left, offset, rounded caps —
+   user-supplied reference), champagne divider line. Badges: obsidian
    glass pill, champagne hairline, tracked caps, backdrop blur —
    Before ivory text, After champagne text. */
 .ba-slider{cursor:pointer}
@@ -2039,55 +2040,19 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
 .ba-slider:hover .ba-handle-circle{transform:scale(1.06)}
 .ba-slider.ba-dragging .ba-handle-circle{transform:scale(1.1);box-shadow:0 18px 40px rgba(11,8,5,.5),inset 0 1px 0 rgba(255,255,255,.55)}
 .ba-slider:focus-within .ba-handle-circle{outline:2px solid #F4EFE6;outline-offset:3px}
-.ba-handle-circle svg{width:32px;height:24px;display:block;flex:none}
+.ba-handle-circle svg{width:38px;height:30px;display:block;flex:none}
 .ba-label{top:24px;padding:10px 16px 10px 20px;border-radius:999px;border:1px solid rgba(201,164,106,.65);background:rgba(20,16,12,.58);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 12px 30px rgba(11,8,5,.35),inset 0 1px 0 rgba(244,239,230,.18);font-family:"Lato",sans-serif;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;line-height:1}
 .ba-label.before{left:24px;background:rgba(20,16,12,.58);color:#F4EFE6}
 .ba-label.after{right:24px;background:rgba(20,16,12,.58);color:#E4D3AE}
 @media(max-width:767.98px){
 .ba-handle-circle{width:48px;height:48px}
-.ba-handle-circle svg{width:27px;height:20px}
+.ba-handle-circle svg{width:32px;height:25px}
 .ba-label{top:14px;padding:8px 12px 8px 15px;font-size:10px;letter-spacing:.26em}
 .ba-label.before{left:14px}
 .ba-label.after{right:14px}
 }
 @media(prefers-reduced-motion:reduce){.ba-handle-circle{transition:none}}
 
-/* OUR PROMISE — TEXT SIDE REDESIGN (user: attached section bilkul
-   acha ni lag raha, text side title itna chota q hai). The text-side
-   title was a 27px quote floating in a tall burgundy void beside a
-   529px image. Now it carries section-heading scale (Libre Bodoni
-   50px, italic champagne accent), the column is vertically centred
-   against the image height, copy is cut to two lines, the client-
-   stories note is removed, and the burgundy ground gets a soft
-   champagne glow so the field reads rich, not empty. Image kept. */
-#testimonial{padding:88px 30px;background:radial-gradient(860px 520px at 88% 0%,rgba(201,164,106,.16),rgba(201,164,106,0) 62%),linear-gradient(155deg,#38202A 0%,#2E171B 52%,#241216 100%)}
-.testi-content{gap:52px}
-.testi-comp{align-items:stretch;gap:72px}
-.testi-imgwrap{width:480px;height:auto;min-height:540px;border-radius:16px;border:1px solid rgba(201,164,106,.35);box-shadow:0 30px 70px rgba(11,5,7,.45)}
-.testi-right{justify-content:center;gap:0}
-.testi-top{max-width:480px;gap:0}
-.promise-rule{display:block;width:56px;height:2px;background:#C9A46A;margin-bottom:28px}
-.testi-quote{font-size:50px;line-height:1.14;letter-spacing:-.015em;max-width:480px;color:#F8F3EA}
-.testi-quote em{font-style:italic;font-weight:500;color:#E4D3AE}
-.promise-copy{font-family:"Lato",sans-serif;font-size:17px;font-weight:300;line-height:1.72;color:#E3D7C2;max-width:440px;margin:24px 0 0}
-.testi-top .brand-cta{margin-top:36px}
-@media(min-width:768px) and (max-width:1199.98px){
-#testimonial{padding:72px 30px}
-.testi-comp{gap:44px}
-.testi-imgwrap{width:360px;min-height:460px}
-.testi-quote{font-size:42px}
-}
-@media(max-width:767.98px){
-#testimonial{padding:60px 20px}
-.testi-content{gap:40px}
-.testi-comp{gap:32px}
-.testi-imgwrap{width:100%;min-height:0;height:auto;aspect-ratio:4/3.4}
-.testi-top{max-width:none}
-.promise-rule{margin-bottom:22px}
-.testi-quote{font-size:36px;max-width:none}
-.promise-copy{font-size:16px;max-width:none;margin-top:18px}
-.testi-top .brand-cta{margin-top:28px}
-}
 </style>
 </head>
 <body>
@@ -2183,30 +2148,13 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
     <div class="ba-slider" id="baSlider" data-ba-spring>
       <img class="ba-img" src="assets/ba-before.svg" alt="Illustrative before image — room before renovation" loading="eager" decoding="async">
       <div class="ba-afterclip" id="baClip"><img class="ba-img" src="assets/ba-after.svg" alt="Illustrative after image — transformed modern interior" loading="eager" decoding="async"></div>
-      <div class="ba-handle" id="baHandle"><div class="ba-handle-circle"><svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 4 12l6 7"/><path d="M15.5 5 9.5 12l6 7"/><path d="M18.5 5l6 7-6 7"/><path d="M24 5l6 7-6 7"/></svg></div></div>
+      <div class="ba-handle" id="baHandle"><div class="ba-handle-circle"><svg viewBox="0 0 44 34" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h20"/><path d="M29 3l7.5 7L29 17"/><path d="M28 24H8"/><path d="M15 17l-7.5 7L15 31"/></svg></div></div>
       <span class="ba-label before">Before</span><span class="ba-label after">After</span>
       <input class="ba-range" type="range" min="0" max="100" step="1" value="50" id="baRange" aria-label="Before and after comparison slider">
     </div>
   </div>
 </div></div></section>
 
-<section id="testimonial"><div class="testi-container"><div class="testi-content">
-  <div class="testi-titlewrap">
-  <div class="testi-eyebrow" data-testi-tween="eyebrow"><div class="label">Our Promise</div></div>
-  <h2 class="testi-heading" data-testi-tween="heading"><span class="hl">Built Around</span> <span class="hl">the Way You Live</span></h2>
-  </div>
-  <div class="testi-comp" data-testi-spring>
-    <div class="testi-imgwrap"><img src="assets/about1.svg" alt="Illustrative premium interior — placeholder imagery until genuine project photography is supplied" loading="eager" decoding="async"></div>
-    <div class="testi-right">
-      <div class="testi-top">
-        <span class="promise-rule" aria-hidden="true"></span>
-        <h4 class="testi-quote">One contract.<br><em>One point of</em> responsibility.</h4>
-        <p class="promise-copy">Planning, construction, interiors and finishing — managed in-house, with clear communication at every stage.</p>
-        <a class="btn js-cta brand-cta" href="#contact"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Book a Consultation</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a>
-      </div>
-    </div>
-  </div>
-</div></div></section>
 
 <section id="faq"><div class="faq-container"><div class="faq-content">
   <div class="faq-titlewrap">
@@ -2311,7 +2259,7 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
     </div>
   </div>
   <div class="foot-logocopy" data-foot-tween="logocopy">
-    <div class="foot-logo"><img class="aa-logo-img" src="assets/logo.svg" alt="AA Signature Homes — Design, Build, Transform" width="640" height="442" loading="eager" decoding="async"><p style="text-align:center;color:#B9AE9C;margin:18px 0 0">Your Home. Your Vision. Our Signature.</p></div>
+    <div class="foot-logo"><img class="aa-logo-img" src="assets/logo.svg" alt="AA Signature Homes — Design, Build, Transform" width="640" height="442" loading="eager" decoding="async"></div>
     <div class="foot-textrow"><p class="foot-copy">© 2026 AA Signature Homes. All rights reserved.</p><div class="foot-socials"><a class="foot-social" href="https://facebook.com" target="_blank" rel="noopener" aria-label="AA Signature Homes on Facebook"><img class="rest" src="assets/social-facebook.svg" alt="" decoding="async"><img class="hov" src="assets/social-facebook-hover.svg" alt="" decoding="async"></a><a class="foot-social" href="https://x.com" target="_blank" rel="noopener" aria-label="AA Signature Homes on X"><img class="rest" src="assets/social-twitter.svg" alt="" decoding="async"><img class="hov" src="assets/social-x-hover.svg" alt="" decoding="async"></a><a class="foot-social" href="https://instagram.com" target="_blank" rel="noopener" aria-label="AA Signature Homes on Instagram"><img class="rest" src="assets/social-instagram.svg" alt="" decoding="async"><img class="hov" src="assets/social-instagram-hover.svg" alt="" decoding="async"></a><a class="foot-social" href="https://linkedin.com" target="_blank" rel="noopener" aria-label="AA Signature Homes on LinkedIn"><img class="rest" src="assets/social-linkedin.svg" alt="" decoding="async"><img class="hov" src="assets/social-linkedin-hover.svg" alt="" decoding="async"></a></div></div>
   </div>
 </div></div></footer>
