@@ -1733,6 +1733,20 @@ body{color:var(--body);background:#F4EFE6}
 .btn.js-cta .arrow-wrap .arw-w,.btn.js-cta .arrow-wrap .arw-b{color:#171410}
 @media(max-width:767px){.enquiry .btn.js-cta{width:100%;justify-content:space-between}}
 @media(max-width:520px){.hero-actions .btn.js-cta{width:100%;justify-content:space-between}}
+/* CTA CONTRAST FIX (user report: hero k ilawa baki button nazar nahi
+   aa rahe — About Explore ka ivory pill ivory section mein ghul gaya
+   tha, sirf text + gold arrow square dikh raha tha). Same component,
+   same shape/arrow/hover fill + diagonal swap; only the surface
+   flips by section ground so the pill always reads as a button:
+   on light grounds (About #F4EFE6, enquiry card #FCFAF4) obsidian
+   pill + ivory label + gold arrow square, gold fill expands on
+   hover/focus and the label turns obsidian (JS rest/hover colours
+   below); on dark/burgundy grounds (hero video, brand-promise
+   #2E171B) the ivory pill above stays unchanged. */
+.btn.js-cta.cta-on-light{background:#171410;color:#F4EFE6}
+.btn.js-cta.cta-on-light:hover,.btn.js-cta.cta-on-light:focus,.btn.js-cta.cta-on-light:focus-visible{background:#171410;color:#F4EFE6;border-color:transparent}
+.btn.js-cta.cta-on-light .txt{color:#F4EFE6}
+.btn.js-cta.cta-on-light:hover .txt,.btn.js-cta.cta-on-light:focus .txt,.btn.js-cta.cta-on-light:focus-visible .txt{color:#F4EFE6}
 </style>
 </head>
 <body>
@@ -1746,7 +1760,7 @@ body{color:var(--body);background:#F4EFE6}
 <section id="about"><div class="about-container"><div class="about-content">
   <div class="about-titlewrap">
   <div class="about-eyebrow" data-about-tween="eyebrow"><div class="label">About AA Signature Homes</div></div>
-  <div class="about-titlebtn"><h2 class="about-heading" data-about-tween="heading"><span class="hl">One Home. One Vision.</span> <span class="hl">One Team, One Signature.</span></h2><a class="btn js-cta about-cta" data-about-tween="cta" href="#projects"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Explore Our Work</span> <span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a></div>
+  <div class="about-titlebtn"><h2 class="about-heading" data-about-tween="heading"><span class="hl">One Home. One Vision.</span> <span class="hl">One Team, One Signature.</span></h2><a class="btn js-cta cta-on-light about-cta" data-about-tween="cta" href="#projects"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Explore Our Work</span> <span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a></div>
   </div>
   <div class="about-cards">
     <div class="counter-wrap">
@@ -1939,7 +1953,7 @@ body{color:var(--body);background:#F4EFE6}
         <label>Preferred contact method<select name="contact-method"><option>Phone call</option><option>Email</option><option>WhatsApp</option></select></label>
         <label class="full">About your project<textarea name="message" rows="5" placeholder="Tell us about your home, the rooms you want to transform, and the finish you have in mind"></textarea></label>
       </div>
-      <button class="btn js-cta enquiry-submit" type="submit"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Send Enquiry</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></button>
+      <button class="btn js-cta cta-on-light enquiry-submit" type="submit"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Send Enquiry</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></button>
       <div class="enquiry-msg" id="enquiryMsg" role="status">Thank you — form integration is still to be connected, so your enquiry has not been sent yet. In the meantime, please email <a href="mailto:support@aasignaturehomes.uk">support@aasignaturehomes.uk</a> or call <a href="tel:+442079460958">020 7946 0958</a>.</div>
       <p class="placeholder-note">Form integration pending — no data is sent or stored by this preview.</p>
     </form>
@@ -2220,6 +2234,10 @@ document.querySelectorAll('.js-cta').forEach(function(cta){
   function restW(){return arrBox?(arrBox.offsetWidth+8)+'px':'27%'}
   var wArrow=cta.querySelector('.arw-w'),bArrow=cta.querySelector('.arw-b');
   if(!inner||!wArrow||!bArrow)return;
+  /* Light-ground variant (.cta-on-light: obsidian pill) rests with an
+     ivory label; ivory-pill CTAs (hero, burgundy promise) rest
+     obsidian. Both turn obsidian as the gold fill covers the pill. */
+  var restTxt=cta.classList.contains('cta-on-light')?'rgb(244,239,230)':'rgb(23,20,16)';
   gsap.set(inner,{width:restW()});
   gsap.set(wArrow,{x:0,y:0});
   gsap.set(bArrow,{x:-29,y:29});
@@ -2236,10 +2254,10 @@ document.querySelectorAll('.js-cta').forEach(function(cta){
   }
   function playOut(){
     killTl();
-    if(reduce){gsap.set(inner,{width:restW()});if(txt)gsap.set(txt,{color:'rgb(23,20,16)'});gsap.set(wArrow,{x:0,y:0});gsap.set(bArrow,{x:-29,y:29});return}
+    if(reduce){gsap.set(inner,{width:restW()});if(txt)gsap.set(txt,{color:restTxt});gsap.set(wArrow,{x:0,y:0});gsap.set(bArrow,{x:-29,y:29});return}
     tl=gsap.timeline();
     tl.to(inner,{width:restW(),duration:.4,ease:ctaEase},0)
-      .to(txt,{color:'rgb(23,20,16)',duration:.4,ease:ctaEase},0)
+      .to(txt,{color:restTxt,duration:.4,ease:ctaEase},0)
       .to(wArrow,{x:0,y:0,duration:.4,ease:ctaEase},0)
       .to(bArrow,{x:-29,y:29,duration:.4,ease:ctaEase},0);
   }
