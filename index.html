@@ -953,8 +953,8 @@ section{padding:84px 0 10px}
    Avatar images (96x96) by index: 1 3xbiGngtHHtxy1R8xdWdYu7JU,
    2 xlZoyYKZBraaSEhx1jX84mVE9c, 3 4zH0XK2LRzAIXaCgMFJmj1cPHdE,
    4 1OEshWULZsxXYcPrSF14KOp5E, 5 u9xzyK75Dar76ZoenXkdQnSrzQ —
-   downloaded as assets/testi-avatar1..5.svg; large images
-   downloaded at 1000x1058 as assets/testi-img1..5.svg.
+   downloaded as assets/testi-avatar1..5.png; large images
+   downloaded at 1000x1058 as assets/testi-img1..5.png.
    Verification: testi-img1.png is md5-identical to the
    previously bundled assets/testi.svg, and testi-avatar2..5
    are md5-identical to the previously bundled avatar1..4.png
@@ -1895,11 +1895,99 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
 .why-counter,.why-fcard{height:auto;min-height:0}
 .why-counter-label,.why-ftext{margin-top:30px}
 }
+
+/* ALL BUTTONS = HERO DESIGN (user correction: hero buttons are
+   PERFECT, do not change hero; non-hero white buttons had the
+   animation/fill layer sticking out beyond the pill edge). Every
+   CTA — hero Discuss + Explore (unchanged ivory design), About,
+   Services, brand-promise, Send Enquiry — is now exactly the hero
+   pill: ivory #F4EFE6 bg, obsidian label, champagne-gold arrow
+   square at the same 4px inset, no border, no shadow, 10px
+   radius, 64px height. The gold fill layer is clipped fully
+   inside the pill (overflow clip + matching radius/inset), so
+   nothing sticks out at rest or on hover. */
+.btn.js-cta,.btn.js-cta.cta-on-light,.btn.js-cta.brand-cta,.enquiry .btn.js-cta,.enquiry .btn.js-cta.cta-on-light{background:#F4EFE6;color:#171410;border:0;border-radius:10px;min-height:64px;padding:4px 4px 4px 16px;box-shadow:none;overflow:clip}
+.btn.js-cta:hover,.btn.js-cta:focus,.btn.js-cta:focus-visible,.btn.js-cta.cta-on-light:hover,.btn.js-cta.cta-on-light:focus,.btn.js-cta.cta-on-light:focus-visible,.btn.js-cta.brand-cta:hover,.btn.js-cta.brand-cta:focus,.btn.js-cta.brand-cta:focus-visible{background:#F4EFE6;color:#171410;border:0;box-shadow:none}
+.btn.js-cta .txt,.btn.js-cta:hover .txt,.btn.js-cta:focus .txt,.btn.js-cta:focus-visible .txt{color:#171410}
+.btn.js-cta .arr,.btn.js-cta:hover .arr,.btn.js-cta:focus .arr,.btn.js-cta:focus-visible .arr{width:56px;height:56px;background:#C9A46A;color:#171410;border-radius:10px}
+.btn.js-cta .cta-fill{position:absolute;inset:0;padding:4px;border-radius:10px;overflow:clip}
+.btn.js-cta .cta-fill-inner{border-radius:10px;height:100%}
+/* Hover = one solid gold pill: fill padding animates 4px->0 with the
+   same .4s ease so gold reaches the pill edge (no ivory/white rim),
+   and the arrow square goes transparent so no square edge/seam
+   shows inside the fill. Rest state unchanged (hero design). */
+.btn.js-cta .cta-fill{transition:padding .4s cubic-bezier(.44,0,.56,1)}
+.btn.js-cta:hover .cta-fill,.btn.js-cta:focus .cta-fill,.btn.js-cta:focus-visible .cta-fill{padding:0}
+.btn.js-cta:hover .arr,.btn.js-cta:focus .arr,.btn.js-cta:focus-visible .arr{background:transparent}
+@media(prefers-reduced-motion:reduce){.btn.js-cta .cta-fill{transition:none}}
+/* WATERMARK NUMERALS INSET (user: numbers right side mein touch ho
+   rhy) — fully inside the card with clear padding on every edge,
+   smaller; scope text layered above the numeral. */
+.proj-num{right:30px;bottom:20px;font-size:148px}
+.proj-meta{position:relative;z-index:1}
+@media(min-width:768px) and (max-width:1199.98px){.proj-num{right:26px;bottom:18px;font-size:128px}}
+@media(max-width:767.98px){.proj-num{right:20px;bottom:14px;font-size:104px}}
+
+/* EXPERT RE-AUDIT FIXES (desktop section-by-section screenshot check):
+   Why cards had icon pinned top / text pinned bottom with a void
+   between — group centred; FAQ answers sat in a narrow column
+   leaving the card's right half empty — widened measure. */
+.why-fcard{justify-content:center}
+.why-ftext{margin-top:24px}
+.faq-answer{max-width:760px}
+
+/* WHY SECTION — RICH PREMIUM REDESIGN (user: colour-wise richer,
+   icon akela oper title neche, generic repeated house icon).
+   Deep warm obsidian ground with champagne glow, three distinct
+   rich cards (obsidian / champagne / burgundy), icon+title grouped
+   with balanced spacing, distinct meaningful champagne line icons:
+   people = single responsibility, hammer = craftsmanship,
+   compass = designed around you. */
+#why{background:radial-gradient(900px 520px at 85% -10%,rgba(201,164,106,.20),rgba(201,164,106,0) 60%),linear-gradient(160deg,#211910 0%,#17120D 55%,#120E0A 100%)}
+#why .why-heading{color:#F4EFE6}
+#why .label{color:#C9A46A}
+.why-counter{background:linear-gradient(165deg,#2A2013,#1B150E);border:1px solid rgba(201,164,106,.35);justify-content:center}
+.why-counter::before{margin-bottom:18px}
+.why-counter .why-ic{margin-bottom:18px}
+.why-counter-label{margin-top:16px}
+.why-fcard{justify-content:center;background:linear-gradient(160deg,#EBD9B4,#DCC08D);border:1px solid rgba(201,164,106,.55)}
+.why-fcard.wide{background:linear-gradient(160deg,#3A1D22,#2E171B);border:1px solid rgba(201,164,106,.35)}
+.why-fcard h3{color:#241B0E}
+.why-fcard p{color:#4A3B22}
+.why-fcard.wide h3{color:#F4EFE6}
+.why-fcard.wide p{color:#D9C6A8}
+.why-ftext{margin-top:18px;padding-top:0;border-top:0}
+.why-ic{width:54px;height:54px;background:rgba(201,164,106,.14);border:1px solid rgba(201,164,106,.55)}
+.why-fcard:not(.wide) .why-ic{background:#241B0E;border-color:rgba(36,27,14,.6)}
+@media(max-width:767.98px){.why-counter,.why-fcard{justify-content:flex-start}.why-counter-label,.why-ftext{margin-top:16px}}
+/* CTA hover fallback when GSAP CDN is unavailable: same gold fill +
+   diagonal arrow swap in pure CSS (GSAP path unchanged). */
+.no-gsap .btn.js-cta .cta-fill-inner{transition:width .4s cubic-bezier(.44,0,.56,1)}
+.no-gsap .btn.js-cta:hover .cta-fill-inner,.no-gsap .btn.js-cta:focus .cta-fill-inner,.no-gsap .btn.js-cta:focus-visible .cta-fill-inner{width:100%}
+.no-gsap .btn.js-cta .arrow-wrap .arw{transition:transform .4s cubic-bezier(.44,0,.56,1)}
+.no-gsap .btn.js-cta:hover .arw-w,.no-gsap .btn.js-cta:focus .arw-w{transform:translate(29px,-29px)}
+.no-gsap .btn.js-cta:hover .arw-b,.no-gsap .btn.js-cta:focus .arw-b{transform:translate(0,0)}
+
+/* ABOUT CARDS — RICH PREMIUM + NON-REPEATING COPY (user: same for
+   this). 01 obsidian-gold gradient, 02 champagne gradient (was flat
+   white), editorial 01/02 style kept, balanced spacing. */
+.counter-card:first-child{background:linear-gradient(165deg,#2A2013,#17120D);border:1px solid rgba(201,164,106,.35)}
+.counter-card:last-child{background:linear-gradient(160deg,#EBD9B4,#DCC08D);border:1px solid rgba(201,164,106,.55)}
+.counter-card:last-child .counter-num{color:#241B0E}
+.counter-card:last-child .counter-label{color:#4A3B22}
+.counter-card:last-child .counter-label strong{color:#241B0E}
+.counter-card:last-child .phil-tag{color:#7C5F2E}
+.counter-card:last-child .phil-index{color:#7C5F2E}
+.counter-card:last-child .phil-rule{background:rgba(124,95,46,.45)}
+.counter-card:last-child .phil-foot{color:#7C5F2E;border-top-color:rgba(124,95,46,.35)}
+/* Why top row: cards stretch to tallest, no fixed-height overflow */
+.why-toprow{align-items:stretch}
+.why-counter,.why-fcard{height:auto}
 </style>
 </head>
 <body>
 <header class="hero" id="home">
-  <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.svg"></video>
+  <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.svg"><source src="assets/hero-video.mp4" type="video/mp4"></video>
   <div class="menu" id="menu" aria-hidden="true"><div class="menu-inner"><div class="menu-media"><img src="assets/ba-after.svg" alt="Illustrative warm luxury interior — placeholder imagery"></div><nav aria-label="Menu"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Transformations</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav></div></div>
   <div class="hero-top"><a class="phone" href="tel:+442079460958" style="opacity:.9;text-decoration:none">020 7946 0958</a><a class="logo aa-logo" href="#home" aria-label="AA Signature Homes — home"><img class="aa-logo-img" src="assets/logo.svg" alt="AA Signature Homes — Design, Build, Transform" width="640" height="442" fetchpriority="high"></a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
   <div class="hero-content"><div><p class="hero-descriptor">DESIGN • BUILD • TRANSFORM</p><h1 aria-label="Your Home. Reimagined. Designed. Transformed."><span class="line">Your Home.</span><span class="line org">Reimagined. Designed.</span><span class="line">Transformed.</span></h1><p class="hero-sub">From thoughtful design to exceptional finishing, AA Signature Homes brings your home transformation together under one experienced team.</p></div><div class="hero-actions"><a class="btn hero-cta js-cta" href="#contact"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Discuss Your Project</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a><a class="btn hero-cta js-cta" href="#projects"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Explore Our Work</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a></div></div>
@@ -1908,15 +1996,15 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
 <section id="about"><div class="about-container"><div class="about-content">
   <div class="about-titlewrap">
   <div class="about-eyebrow" data-about-tween="eyebrow"><div class="label">About AA Signature Homes</div></div>
-  <div class="about-titlebtn"><h2 class="about-heading" data-about-tween="heading"><span class="hl">One Home. One Vision.</span> <span class="hl">One Team, One <em class="hd-accent">Signature.</em></span></h2><a class="btn js-cta cta-on-light about-cta" data-about-tween="cta" href="#projects"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Explore Our Work</span> <span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a></div>
+  <div class="about-titlebtn"><h2 class="about-heading" data-about-tween="heading"><span class="hl">One Home. One Vision.</span> <span class="hl">One Team, One <em class="hd-accent">Signature.</em></span></h2><a class="btn js-cta cta-on-light about-cta" data-about-tween="cta" href="#projects"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">See Transformations</span> <span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a></div>
   </div>
   <div class="about-cards">
     <div class="counter-wrap">
-      <div class="counter-card" data-about-spring="counter1"><div class="phil-top"><span class="phil-index">01</span><span class="phil-rule" aria-hidden="true"></span><span class="phil-tag">The Home</span></div><div class="counter-num philosophy-num">One Home</div><p class="counter-label"><strong>Designed around you. Built with care.</strong> Finished to the detail — one coordinated team from first idea to final handover, instead of disconnected contractors.</p><div class="phil-foot">First idea <span aria-hidden="true">&rarr;</span> final handover</div></div>
-      <div class="counter-card" data-about-spring="counter2"><div class="phil-top"><span class="phil-index">02</span><span class="phil-rule" aria-hidden="true"></span><span class="phil-tag">The Vision</span></div><div class="counter-num philosophy-num">One Vision</div><p class="counter-label"><strong>Your Home. Your Vision. Our Signature.</strong> Brought to life with over a decade of UK industry experience behind the team.</p><div class="phil-foot">Over a decade of UK experience</div></div>
+      <div class="counter-card" data-about-spring="counter1"><div class="phil-top"><span class="phil-index">01</span><span class="phil-rule" aria-hidden="true"></span><span class="phil-tag">The Home</span></div><div class="counter-num philosophy-num">One Home</div><p class="counter-label"><strong>Every room, considered as a whole.</strong> Layout, light and materials planned together — so the finished home feels calm, connected and unmistakably yours.</p><div class="phil-foot">Whole-home thinking</div></div>
+      <div class="counter-card" data-about-spring="counter2"><div class="phil-top"><span class="phil-index">02</span><span class="phil-rule" aria-hidden="true"></span><span class="phil-tag">The Vision</span></div><div class="counter-num philosophy-num">One Vision</div><p class="counter-label"><strong>A clear direction, held from day one.</strong> Decisions agreed before work begins, then protected through construction — guided by over a decade of UK industry experience.</p><div class="phil-foot">Agreed before we build</div></div>
     </div>
     <div class="about-imgs">
-      <div class="about-img" data-about-spring="img"><img src="assets/about1.svg" alt="Illustrative interior staircase — placeholder imagery until genuine project photography is supplied" loading="eager" decoding="async"><div class="overlay"><div class="counter-num philosophy-num" style="color:#fff">One Team</div><div class="counter-label">Design • Build • Transform</div></div></div>
+      <div class="about-img" data-about-spring="img"><img src="assets/about1.svg" alt="Illustrative interior staircase — placeholder imagery until genuine project photography is supplied" loading="eager" decoding="async"><div class="overlay"><div class="counter-num philosophy-num" style="color:#fff">One Team</div><div class="counter-label">From first sketch to final key</div></div></div>
       <div class="about-img" data-about-spring="img"><img src="assets/about2.svg" alt="Illustrative modern interior — placeholder imagery" loading="eager" decoding="async"></div>
     </div>
   </div>
@@ -1925,9 +2013,9 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
 <section id="services"><div class="svc-container"><div class="svc-content">
   <div class="svc-titlewrap">
   <div class="svc-eyebrow" data-svc-tween="eyebrow"><div class="label">Services — Proposed Portfolio</div></div>
-  <h2 class="svc-heading" data-svc-tween="heading"><span class="hl">Design, Build &amp;</span> <span class="hl">Transform Your</span> <span class="hl">Entire Home</span></h2>
-  <p class="svc-intro">One coordinated team for design, construction and finishing — so every stage of your home transformation is planned, built and finished together.</p>
-  <a class="btn js-cta cta-on-light svc-cta" href="#contact"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Discuss Your Project</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a>
+  <h2 class="svc-heading" data-svc-tween="heading"><span class="hl">Everything Your</span> <span class="hl">Home Needs,</span> <span class="hl">Under One Roof</span></h2>
+  <p class="svc-intro">Four specialisms under one accountable team — so nothing is lost between the drawing board and your doorstep.</p>
+  <a class="btn js-cta cta-on-light svc-cta" href="#contact"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Start a Conversation</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a>
   </div>
   <div class="svc-cardwrap"><div class="svc-list">
     <a class="svc-card" data-svc-spring="0" href="#services"><div class="svc-imgwrap"><img class="svc-img" src="assets/svc1.svg" alt="Newly built residential home" loading="eager" decoding="async"></div><div class="svc-text"><h3>Design &amp; Planning</h3><p>Initial consultations, property surveys, space planning, design coordination, 3D visualisation, interior design, material selection and project budgeting.</p></div></a>
@@ -1940,12 +2028,12 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
 <section id="projects"><div class="proj-bg" aria-hidden="true"><img src="assets/proj-bg.svg" alt="" decoding="async"></div><div class="proj-container"><div class="proj-content">
   <div class="proj-titlewrap">
   <div class="proj-eyebrow" data-proj-tween="eyebrow"><div class="label">Transformations</div></div>
-  <h2 class="proj-heading" data-proj-tween="heading"><span class="hl">Transformations That</span> <span class="hl">Bring Homes Together</span></h2>
+  <h2 class="proj-heading" data-proj-tween="heading"><span class="hl">Three Ways a</span> <span class="hl">Home Changes</span></h2>
   </div>
   <div class="proj-cardwrap"><div class="proj-list">
-    <a class="proj-card" data-proj-spring="0" href="#projects"><div class="proj-imgwrap"><div class="proj-imginner"><img class="proj-img" src="assets/proj1.svg" alt="Illustrative kitchen transformation — placeholder imagery" loading="eager" decoding="async"></div></div><div class="proj-text"><div class="proj-num" aria-hidden="true">01</div><p class="proj-card-eyebrow">Kitchen · Design &amp; Build</p><div class="proj-titletxt"><div class="proj-titletext"><h3>Kitchen Transformation</h3><p class="proj-desc">Kitchens planned around light, flow and daily life — bespoke joinery, considered materials and exceptional finishing.</p></div><p class="proj-meta"><span class="proj-scope-label">Scope</span><span class="proj-scope-val">Design • Kitchen • Finishing</span></p></div></div></a>
-    <a class="proj-card" data-proj-spring="1" href="#projects"><div class="proj-imgwrap"><div class="proj-imginner"><img class="proj-img" src="assets/proj2.svg" alt="Illustrative open-plan living space — placeholder imagery" loading="eager" decoding="async"></div></div><div class="proj-text"><div class="proj-num" aria-hidden="true">02</div><p class="proj-card-eyebrow">Extension · Design &amp; Build</p><div class="proj-titletxt"><div class="proj-titletext"><h3>Extension &amp; Open-Plan Living</h3><p class="proj-desc">Extensions and structural alterations that open the home up — brighter, more connected living spaces built as one project.</p></div><p class="proj-meta"><span class="proj-scope-label">Scope</span><span class="proj-scope-val">Extension • Structural • Interiors</span></p></div></div></a>
-    <a class="proj-card" data-proj-spring="2" href="#projects"><div class="proj-imgwrap"><div class="proj-imginner"><img class="proj-img" src="assets/proj3.svg" alt="Illustrative refurbished interior — placeholder imagery" loading="eager" decoding="async"></div></div><div class="proj-text"><div class="proj-num" aria-hidden="true">03</div><p class="proj-card-eyebrow">Refurbishment · Design &amp; Build</p><div class="proj-titletxt"><div class="proj-titletext"><h3>Full Home Refurbishment</h3><p class="proj-desc">Whole-home refurbishment under one team: construction, interiors, decoration and handover, finished to the detail.</p></div><p class="proj-meta"><span class="proj-scope-label">Scope</span><span class="proj-scope-val">Refurbishment • Interiors • Handover</span></p></div></div></a>
+    <a class="proj-card" data-proj-spring="0" href="#projects"><div class="proj-imgwrap"><div class="proj-imginner"><img class="proj-img" src="assets/proj1.svg" alt="Illustrative kitchen transformation — placeholder imagery" loading="eager" decoding="async"></div></div><div class="proj-text"><div class="proj-num" aria-hidden="true">01</div><p class="proj-card-eyebrow">Bespoke Joinery · Stone &amp; Light</p><div class="proj-titletxt"><div class="proj-titletext"><h3>Kitchen Transformation</h3><p class="proj-desc">Planned around light, flow and daily life — considered materials and exceptional finishing throughout.</p></div><p class="proj-meta"><span class="proj-scope-label">Scope</span><span class="proj-scope-val">Joinery • Worktops • Lighting</span></p></div></div></a>
+    <a class="proj-card" data-proj-spring="1" href="#projects"><div class="proj-imgwrap"><div class="proj-imginner"><img class="proj-img" src="assets/proj2.svg" alt="Illustrative open-plan living space — placeholder imagery" loading="eager" decoding="async"></div></div><div class="proj-text"><div class="proj-num" aria-hidden="true">02</div><p class="proj-card-eyebrow">More Light · More Room</p><div class="proj-titletxt"><div class="proj-titletext"><h3>Extension &amp; Open-Plan Living</h3><p class="proj-desc">Structural alterations that open the home up — brighter, more connected living space, built as one project.</p></div><p class="proj-meta"><span class="proj-scope-label">Scope</span><span class="proj-scope-val">Steelwork • Glazing • Flooring</span></p></div></div></a>
+    <a class="proj-card" data-proj-spring="2" href="#projects"><div class="proj-imgwrap"><div class="proj-imginner"><img class="proj-img" src="assets/proj3.svg" alt="Illustrative refurbished interior — placeholder imagery" loading="eager" decoding="async"></div></div><div class="proj-text"><div class="proj-num" aria-hidden="true">03</div><p class="proj-card-eyebrow">Whole Property · One Contract</p><div class="proj-titletxt"><div class="proj-titletext"><h3>Full Home Refurbishment</h3><p class="proj-desc">Every room renewed by a single team, finished to the detail and handed over ready to live in.</p></div><p class="proj-meta"><span class="proj-scope-label">Scope</span><span class="proj-scope-val">Construction • Decoration • Snagging</span></p></div></div></a>
   </div></div>
 </div></div></section>
 <div class="eye-cursor" id="eyeCursor" aria-hidden="true"><img src="assets/cursor-eye.svg" alt="" decoding="async"></div>
@@ -1972,10 +2060,10 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
   <div class="why-main">
     <div class="why-leftcol">
       <div class="why-toprow">
-        <div class="why-counter" data-why-spring="counter"><div class="why-counter-num philosophy-num">One Team</div><div class="why-counter-label">One coordinated team for design, construction and finishing — no juggling disconnected contractors.</div></div>
-        <div class="why-fcard" data-why-spring="feature1"><div class="why-ic"><img src="assets/icon-why-orig.svg" alt="" decoding="async"></div><div class="why-ftext"><h3>Premium Craftsmanship</h3><p>Quality construction and finishing, with attention to detail in every room.</p></div></div>
+        <div class="why-counter" data-why-spring="counter"><div class="why-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A46A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.7-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 15.2c2.3.2 3.9 1.6 4.4 4"/></svg></div><div class="why-counter-num philosophy-num">Single Responsibility</div><div class="why-counter-label">No hand-offs between separate firms — design decisions and build decisions stay in the same room.</div></div>
+        <div class="why-fcard" data-why-spring="feature1"><div class="why-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A46A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M8 16l1.6 1.6M11 13l1.6 1.6M14 10l1.6 1.6"/></svg></div><div class="why-ftext"><h3>Premium Craftsmanship</h3><p>Quality construction and finishing, with attention to detail in every room.</p></div></div>
       </div>
-      <div class="why-fcard wide" data-why-spring="feature2"><div class="why-ic"><img src="assets/icon-why-orig.svg" alt="" decoding="async"></div><div class="why-ftext"><h3>Designed Around You</h3><p>Personalised solutions, clear communication and coordinated project management from start to finish.</p></div></div>
+      <div class="why-fcard wide" data-why-spring="feature2"><div class="why-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A46A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/><circle cx="12" cy="12" r="1" fill="#C9A46A"/></svg></div><div class="why-ftext"><h3>Designed Around You</h3><p>Personalised solutions, clear communication and coordinated project management from start to finish.</p></div></div>
     </div>
     <div class="why-imgwrap" data-why-imgwrap><img data-why-imgspring src="assets/about2.svg" alt="Illustrative modern interior — placeholder imagery" loading="eager" decoding="async"></div>
   </div>
@@ -2000,17 +2088,16 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
 <section id="testimonial"><div class="testi-container"><div class="testi-content">
   <div class="testi-titlewrap">
   <div class="testi-eyebrow" data-testi-tween="eyebrow"><div class="label">Our Promise</div></div>
-  <h2 class="testi-heading" data-testi-tween="heading"><span class="hl">Your Home. Your Vision.</span> <span class="hl">Our Signature.</span></h2>
+  <h2 class="testi-heading" data-testi-tween="heading"><span class="hl">Built Around</span> <span class="hl">the Way You Live</span></h2>
   </div>
   <div class="testi-comp" data-testi-spring>
     <div class="testi-imgwrap"><img src="assets/about1.svg" alt="Illustrative premium interior — placeholder imagery until genuine project photography is supplied" loading="eager" decoding="async"></div>
     <div class="testi-right">
       <div class="testi-top">
-        <p style="letter-spacing:.28em;font-size:11px;font-weight:700;color:#C9A46A;margin:0">DESIGN • BUILD • TRANSFORM</p>
-        <h4 class="testi-quote">Designed around you. Built with care. Finished to the detail.</h4>
-        <p style="line-height:1.7;color:#E3D7C2;max-width:420px;margin:0">One Home. One Vision. One Team. AA Signature Homes manages your transformation from the initial idea through planning, design, construction, interior transformation and final finishing — so you work with one coordinated team, not a chain of disconnected contractors.</p>
+        <h4 class="testi-quote">One contract. One point of responsibility.</h4>
+        <p style="line-height:1.7;color:#E3D7C2;max-width:420px;margin:0">AA Signature Homes manages the whole journey in-house — planning, construction, interiors and final finishing — with clear communication at every stage, and no chain of disconnected contractors to chase.</p>
         <p class="placeholder-note">Client stories coming soon — testimonials will be published here only when genuine reviews are supplied and approved.</p>
-        <a class="btn js-cta brand-cta" href="#contact"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Discuss Your Project</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a>
+        <a class="btn js-cta brand-cta" href="#contact"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Book a Consultation</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a>
       </div>
     </div>
   </div>
@@ -2082,8 +2169,8 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
     <div class="enquiry-head">
       <div class="enquiry-head-main">
         <p style="letter-spacing:.28em;font-size:11px;font-weight:700;color:#7C5F2E;margin:0 0 12px">START YOUR PROJECT</p>
-        <h3>Discuss Your Project</h3>
-        <p>Tell us a little about your home and what you would like to transform — one team from first idea to final handover. Prefer to talk first? Call or email us directly.</p>
+        <h3>Tell Us About Your Plans</h3>
+        <p>Share a few details about your home and what you would like to change. Prefer to talk first? Call or email us directly.</p>
       </div>
       <div class="enquiry-contact">
         <span>CALL OR EMAIL US</span>
@@ -2274,6 +2361,7 @@ if(eyeEl&&!reduce&&window.matchMedia('(pointer: fine)').matches){
 
 /* ---------- Fallback if GSAP failed to load: plain class toggle, content stays visible ---------- */
 if(!hasGsap){
+  document.documentElement.classList.add('no-gsap');
   menu.classList.add('fallback');
   burger.classList.add('fb'); /* CSS-transition morph (.6s cubic-bezier(.52,0,.04,.96)) for the no-GSAP path */
   function fbToggle(open){menuOpen=open;menu.classList.toggle('open',open);burger.classList.toggle('open',open);setAria(open)}
@@ -3137,6 +3225,5 @@ if(vid){vid.addEventListener('loadedmetadata',function(){if(ST)ST.refresh()})}
   }
 })();
 </script>
-<script>(function(){var v=document.querySelector('video');if(!v)return;fetch('assets/hero-video.mp4.b64').then(function(r){return r.text()}).then(function(t){var b=atob(t.replace(/\s/g,''));var a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);v.src=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));v.play().catch(function(){})}).catch(function(){})})();</script>
 </body>
 </html>
