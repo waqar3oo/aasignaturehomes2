@@ -1705,6 +1705,34 @@ body{color:var(--body);background:#F4EFE6}
 .proj-card .proj-imginner{background:#2A231B}
 .blog-thumb{background:#E7DCC6}
 .about-img,.why-imgwrap,.testi-imgwrap{background:#E7DCC6}
+
+/* UNIFIED CTA BUTTONS (user request: hero k dono buttons ka design same,
+   aur baki sab button bhi isi tarah — Discuss Your Project jaisay).
+   Every CTA on the page — hero Discuss + Explore, About Explore,
+   brand-promise Discuss, enquiry Send Enquiry — is now the exact same
+   component: ivory #F4EFE6 surface, 10px radius, 4px/16px padding,
+   64px height, Lato 600 16px ink label, champagne-gold #C9A46A arrow
+   square (56px, 10px radius) with the dual-arrow diagonal swap, and
+   the gold fill expanding from behind the arrow square to the full
+   button on hover/focus (.4s ctaEase via the shared .js-cta GSAP
+   handler above). The old ghost hero secondary, outline About,
+   gold-pill brand and dark-pill submit variants are superseded by
+   this block; labels, links and submit function are unchanged.
+   Layout spacing only is kept per placement (brand margin-top,
+   submit margin-top, full-width rows on small screens). */
+.btn.js-cta{position:relative;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;width:min-content;max-width:100%;min-height:64px;padding:4px 4px 4px 16px;overflow:clip;background:#F4EFE6;color:#171410;border:0;border-radius:10px;font-family:"Lato",sans-serif;font-size:16px;font-weight:600;line-height:1.25;letter-spacing:normal;text-transform:none;text-decoration:none;cursor:pointer;-webkit-backdrop-filter:none;backdrop-filter:none;transition:none}
+.btn.js-cta:hover,.btn.js-cta:focus,.btn.js-cta:focus-visible{background:#F4EFE6;color:#171410;border-color:transparent}
+.btn.js-cta:focus-visible{outline:2px solid #C9A46A;outline-offset:3px}
+.btn.js-cta .txt{position:relative;z-index:2;color:#171410;white-space:nowrap}
+.btn.js-cta:hover .txt,.btn.js-cta:focus .txt,.btn.js-cta:focus-visible .txt{color:#171410}
+.btn.js-cta .arr{position:relative;z-index:1;flex:none;width:56px;height:56px;padding:16px;background:#C9A46A;color:#171410;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:none;filter:none;opacity:1}
+.btn.js-cta:hover .arr,.btn.js-cta:focus .arr,.btn.js-cta:focus-visible .arr{background:#C9A46A;color:#171410;box-shadow:none;filter:none;opacity:1}
+.btn.js-cta .cta-fill{position:absolute;inset:0;height:100%;width:100%;padding:4px;display:flex;justify-content:flex-end;overflow:visible;background:transparent;border-radius:0;z-index:0;pointer-events:none}
+.btn.js-cta .cta-fill-inner{display:block;background:#C9A46A;border-radius:10px;height:100%;width:64px;overflow:clip;flex:none;will-change:width}
+.btn.js-cta:hover .cta-fill-inner,.btn.js-cta:focus .cta-fill-inner,.btn.js-cta:focus-visible .cta-fill-inner{background:#C9A46A}
+.btn.js-cta .arrow-wrap .arw-w,.btn.js-cta .arrow-wrap .arw-b{color:#171410}
+@media(max-width:767px){.enquiry .btn.js-cta{width:100%;justify-content:space-between}}
+@media(max-width:520px){.hero-actions .btn.js-cta{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -1712,13 +1740,13 @@ body{color:var(--body);background:#F4EFE6}
   <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg"><source src="assets/hero-video.mp4" type="video/mp4"></video>
   <div class="menu" id="menu" aria-hidden="true"><div class="menu-inner"><div class="menu-media"><img src="assets/ba-after.jpg" alt="Illustrative warm luxury interior — placeholder imagery"></div><nav aria-label="Menu"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Transformations</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav></div></div>
   <div class="hero-top"><a class="phone" href="tel:+442079460958" style="opacity:.9;text-decoration:none">020 7946 0958</a><a class="logo aa-logo" href="#home" aria-label="AA Signature Homes — home"><img class="aa-logo-img" src="assets/logo.png" alt="AA Signature Homes — Design, Build, Transform" width="640" height="442" fetchpriority="high"></a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
-  <div class="hero-content"><div><p class="hero-descriptor">DESIGN • BUILD • TRANSFORM</p><h1 aria-label="Your Home. Reimagined. Designed. Transformed."><span class="line">Your Home.</span><span class="line org">Reimagined. Designed.</span><span class="line">Transformed.</span></h1><p class="hero-sub">From thoughtful design to exceptional finishing, AA Signature Homes brings your home transformation together under one experienced team.</p></div><div class="hero-actions"><a class="btn hero-cta js-cta" href="#contact"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Discuss Your Project</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a><a class="btn hero-cta hero-cta-secondary" href="#projects"><span class="txt">Explore Our Work</span><span class="arr"><svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></a></div></div>
+  <div class="hero-content"><div><p class="hero-descriptor">DESIGN • BUILD • TRANSFORM</p><h1 aria-label="Your Home. Reimagined. Designed. Transformed."><span class="line">Your Home.</span><span class="line org">Reimagined. Designed.</span><span class="line">Transformed.</span></h1><p class="hero-sub">From thoughtful design to exceptional finishing, AA Signature Homes brings your home transformation together under one experienced team.</p></div><div class="hero-actions"><a class="btn hero-cta js-cta" href="#contact"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Discuss Your Project</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a><a class="btn hero-cta js-cta" href="#projects"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Explore Our Work</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a></div></div>
 </header>
 
 <section id="about"><div class="about-container"><div class="about-content">
   <div class="about-titlewrap">
   <div class="about-eyebrow" data-about-tween="eyebrow"><div class="label">About AA Signature Homes</div></div>
-  <div class="about-titlebtn"><h2 class="about-heading" data-about-tween="heading"><span class="hl">One Home. One Vision.</span> <span class="hl">One Team, One Signature.</span></h2><a class="btn js-cta cta-outline about-cta" data-about-tween="cta" href="#projects"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Explore Our Work</span> <span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a></div>
+  <div class="about-titlebtn"><h2 class="about-heading" data-about-tween="heading"><span class="hl">One Home. One Vision.</span> <span class="hl">One Team, One Signature.</span></h2><a class="btn js-cta about-cta" data-about-tween="cta" href="#projects"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Explore Our Work</span> <span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a></div>
   </div>
   <div class="about-cards">
     <div class="counter-wrap">
@@ -1818,7 +1846,7 @@ body{color:var(--body);background:#F4EFE6}
         <h4 class="testi-quote">Designed around you. Built with care. Finished to the detail.</h4>
         <p style="line-height:1.7;color:#E3D7C2;max-width:420px;margin:0">One Home. One Vision. One Team. AA Signature Homes manages your transformation from the initial idea through planning, design, construction, interior transformation and final finishing — so you work with one coordinated team, not a chain of disconnected contractors.</p>
         <p class="placeholder-note">Client stories coming soon — testimonials will be published here only when genuine reviews are supplied and approved.</p>
-        <a class="brand-cta" href="#contact">Discuss Your Project</a>
+        <a class="btn js-cta brand-cta" href="#contact"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Discuss Your Project</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a>
       </div>
     </div>
   </div>
@@ -1911,7 +1939,7 @@ body{color:var(--body);background:#F4EFE6}
         <label>Preferred contact method<select name="contact-method"><option>Phone call</option><option>Email</option><option>WhatsApp</option></select></label>
         <label class="full">About your project<textarea name="message" rows="5" placeholder="Tell us about your home, the rooms you want to transform, and the finish you have in mind"></textarea></label>
       </div>
-      <button type="submit">Send Enquiry</button>
+      <button class="btn js-cta enquiry-submit" type="submit"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Send Enquiry</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></button>
       <div class="enquiry-msg" id="enquiryMsg" role="status">Thank you — form integration is still to be connected, so your enquiry has not been sent yet. In the meantime, please email <a href="mailto:support@aasignaturehomes.uk">support@aasignaturehomes.uk</a> or call <a href="tel:+442079460958">020 7946 0958</a>.</div>
       <p class="placeholder-note">Form integration pending — no data is sent or stored by this preview.</p>
     </form>
@@ -2208,10 +2236,10 @@ document.querySelectorAll('.js-cta').forEach(function(cta){
   }
   function playOut(){
     killTl();
-    if(reduce){gsap.set(inner,{width:restW()});if(txt)gsap.set(txt,{color:'rgb(34,34,34)'});gsap.set(wArrow,{x:0,y:0});gsap.set(bArrow,{x:-29,y:29});return}
+    if(reduce){gsap.set(inner,{width:restW()});if(txt)gsap.set(txt,{color:'rgb(23,20,16)'});gsap.set(wArrow,{x:0,y:0});gsap.set(bArrow,{x:-29,y:29});return}
     tl=gsap.timeline();
     tl.to(inner,{width:restW(),duration:.4,ease:ctaEase},0)
-      .to(txt,{color:'rgb(34,34,34)',duration:.4,ease:ctaEase},0)
+      .to(txt,{color:'rgb(23,20,16)',duration:.4,ease:ctaEase},0)
       .to(wArrow,{x:0,y:0,duration:.4,ease:ctaEase},0)
       .to(bArrow,{x:-29,y:29,duration:.4,ease:ctaEase},0);
   }
