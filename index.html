@@ -953,8 +953,8 @@ section{padding:84px 0 10px}
    Avatar images (96x96) by index: 1 3xbiGngtHHtxy1R8xdWdYu7JU,
    2 xlZoyYKZBraaSEhx1jX84mVE9c, 3 4zH0XK2LRzAIXaCgMFJmj1cPHdE,
    4 1OEshWULZsxXYcPrSF14KOp5E, 5 u9xzyK75Dar76ZoenXkdQnSrzQ —
-   downloaded as assets/testi-avatar1..5.png; large images
-   downloaded at 1000x1058 as assets/testi-img1..5.png.
+   downloaded as assets/testi-avatar1..5.svg; large images
+   downloaded at 1000x1058 as assets/testi-img1..5.svg.
    Verification: testi-img1.png is md5-identical to the
    previously bundled assets/testi.svg, and testi-avatar2..5
    are md5-identical to the previously bundled avatar1..4.png
@@ -2023,6 +2023,71 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
 .why-fcard.wide{flex:none;flex-direction:column;align-items:flex-start;gap:0}
 .why-fcard.wide .why-ftext{margin-top:20px}
 }
+
+/* BEFORE/AFTER PREMIUM HANDLE + BADGES (user: arrow icon pe cursor
+   pointer, double-arrow icon, badges premium). Whole slider is the
+   drag surface, so pointer everywhere on it, grabbing while dragging
+   (.ba-dragging toggled in the slider JS; drag/keyboard mechanics
+   unchanged). Handle: champagne disc, obsidian double chevrons
+   (<< >>), champagne divider line full height. Badges: obsidian
+   glass pill, champagne hairline, tracked caps, backdrop blur —
+   Before ivory text, After champagne text. */
+.ba-slider{cursor:pointer}
+.ba-slider.ba-dragging{cursor:grabbing}
+.ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(244,239,230,.15),rgba(201,164,106,.95) 18%,rgba(201,164,106,.95) 82%,rgba(244,239,230,.15));box-shadow:0 0 18px rgba(11,8,5,.45)}
+.ba-handle-circle{position:relative;width:58px;height:58px;background:linear-gradient(160deg,#E4D3AE,#C9A46A 55%,#A88B55);border:1px solid rgba(244,239,230,.75);box-shadow:0 14px 34px rgba(11,8,5,.42),inset 0 1px 0 rgba(255,255,255,.55);color:#171410;transition:transform .25s ease,box-shadow .25s ease}
+.ba-slider:hover .ba-handle-circle{transform:scale(1.06)}
+.ba-slider.ba-dragging .ba-handle-circle{transform:scale(1.1);box-shadow:0 18px 40px rgba(11,8,5,.5),inset 0 1px 0 rgba(255,255,255,.55)}
+.ba-slider:focus-within .ba-handle-circle{outline:2px solid #F4EFE6;outline-offset:3px}
+.ba-handle-circle svg{width:32px;height:24px;display:block;flex:none}
+.ba-label{top:24px;padding:10px 16px 10px 20px;border-radius:999px;border:1px solid rgba(201,164,106,.65);background:rgba(20,16,12,.58);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 12px 30px rgba(11,8,5,.35),inset 0 1px 0 rgba(244,239,230,.18);font-family:"Lato",sans-serif;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;line-height:1}
+.ba-label.before{left:24px;background:rgba(20,16,12,.58);color:#F4EFE6}
+.ba-label.after{right:24px;background:rgba(20,16,12,.58);color:#E4D3AE}
+@media(max-width:767.98px){
+.ba-handle-circle{width:48px;height:48px}
+.ba-handle-circle svg{width:27px;height:20px}
+.ba-label{top:14px;padding:8px 12px 8px 15px;font-size:10px;letter-spacing:.26em}
+.ba-label.before{left:14px}
+.ba-label.after{right:14px}
+}
+@media(prefers-reduced-motion:reduce){.ba-handle-circle{transition:none}}
+
+/* OUR PROMISE — TEXT SIDE REDESIGN (user: attached section bilkul
+   acha ni lag raha, text side title itna chota q hai). The text-side
+   title was a 27px quote floating in a tall burgundy void beside a
+   529px image. Now it carries section-heading scale (Libre Bodoni
+   50px, italic champagne accent), the column is vertically centred
+   against the image height, copy is cut to two lines, the client-
+   stories note is removed, and the burgundy ground gets a soft
+   champagne glow so the field reads rich, not empty. Image kept. */
+#testimonial{padding:88px 30px;background:radial-gradient(860px 520px at 88% 0%,rgba(201,164,106,.16),rgba(201,164,106,0) 62%),linear-gradient(155deg,#38202A 0%,#2E171B 52%,#241216 100%)}
+.testi-content{gap:52px}
+.testi-comp{align-items:stretch;gap:72px}
+.testi-imgwrap{width:480px;height:auto;min-height:540px;border-radius:16px;border:1px solid rgba(201,164,106,.35);box-shadow:0 30px 70px rgba(11,5,7,.45)}
+.testi-right{justify-content:center;gap:0}
+.testi-top{max-width:480px;gap:0}
+.promise-rule{display:block;width:56px;height:2px;background:#C9A46A;margin-bottom:28px}
+.testi-quote{font-size:50px;line-height:1.14;letter-spacing:-.015em;max-width:480px;color:#F8F3EA}
+.testi-quote em{font-style:italic;font-weight:500;color:#E4D3AE}
+.promise-copy{font-family:"Lato",sans-serif;font-size:17px;font-weight:300;line-height:1.72;color:#E3D7C2;max-width:440px;margin:24px 0 0}
+.testi-top .brand-cta{margin-top:36px}
+@media(min-width:768px) and (max-width:1199.98px){
+#testimonial{padding:72px 30px}
+.testi-comp{gap:44px}
+.testi-imgwrap{width:360px;min-height:460px}
+.testi-quote{font-size:42px}
+}
+@media(max-width:767.98px){
+#testimonial{padding:60px 20px}
+.testi-content{gap:40px}
+.testi-comp{gap:32px}
+.testi-imgwrap{width:100%;min-height:0;height:auto;aspect-ratio:4/3.4}
+.testi-top{max-width:none}
+.promise-rule{margin-bottom:22px}
+.testi-quote{font-size:36px;max-width:none}
+.promise-copy{font-size:16px;max-width:none;margin-top:18px}
+.testi-top .brand-cta{margin-top:28px}
+}
 </style>
 </head>
 <body>
@@ -2118,7 +2183,7 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
     <div class="ba-slider" id="baSlider" data-ba-spring>
       <img class="ba-img" src="assets/ba-before.svg" alt="Illustrative before image — room before renovation" loading="eager" decoding="async">
       <div class="ba-afterclip" id="baClip"><img class="ba-img" src="assets/ba-after.svg" alt="Illustrative after image — transformed modern interior" loading="eager" decoding="async"></div>
-      <div class="ba-handle" id="baHandle"><div class="ba-handle-circle"><img src="assets/icon-ba-handle.svg" alt="" decoding="async"></div></div>
+      <div class="ba-handle" id="baHandle"><div class="ba-handle-circle"><svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 4 12l6 7"/><path d="M15.5 5 9.5 12l6 7"/><path d="M18.5 5l6 7-6 7"/><path d="M24 5l6 7-6 7"/></svg></div></div>
       <span class="ba-label before">Before</span><span class="ba-label after">After</span>
       <input class="ba-range" type="range" min="0" max="100" step="1" value="50" id="baRange" aria-label="Before and after comparison slider">
     </div>
@@ -2134,9 +2199,9 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
     <div class="testi-imgwrap"><img src="assets/about1.svg" alt="Illustrative premium interior — placeholder imagery until genuine project photography is supplied" loading="eager" decoding="async"></div>
     <div class="testi-right">
       <div class="testi-top">
-        <h4 class="testi-quote">One contract. One point of responsibility.</h4>
-        <p style="line-height:1.7;color:#E3D7C2;max-width:420px;margin:0">AA Signature Homes manages the whole journey in-house — planning, construction, interiors and final finishing — with clear communication at every stage, and no chain of disconnected contractors to chase.</p>
-        <p class="placeholder-note">Client stories coming soon — testimonials will be published here only when genuine reviews are supplied and approved.</p>
+        <span class="promise-rule" aria-hidden="true"></span>
+        <h4 class="testi-quote">One contract.<br><em>One point of</em> responsibility.</h4>
+        <p class="promise-copy">Planning, construction, interiors and finishing — managed in-house, with clear communication at every stage.</p>
         <a class="btn js-cta brand-cta" href="#contact"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Book a Consultation</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a>
       </div>
     </div>
@@ -2297,15 +2362,15 @@ if(baSlider&&baClip&&baHandle&&baRange){
     if(r.width>0)baSet((e.clientX-r.left)/r.width*100);
   }
   baSlider.addEventListener('pointerdown',function(e){
-    baDrag=true;
+    baDrag=true;baSlider.classList.add('ba-dragging');
     try{baSlider.setPointerCapture(e.pointerId)}catch(err){}
     baRange.focus({preventScroll:true});
     baFromPointer(e);
     e.preventDefault();
   });
   baSlider.addEventListener('pointermove',function(e){if(baDrag)baFromPointer(e)});
-  baSlider.addEventListener('pointerup',function(){baDrag=false});
-  baSlider.addEventListener('pointercancel',function(){baDrag=false});
+  baSlider.addEventListener('pointerup',function(){baDrag=false;baSlider.classList.remove('ba-dragging')});
+  baSlider.addEventListener('pointercancel',function(){baDrag=false;baSlider.classList.remove('ba-dragging')});
   baRange.addEventListener('input',function(){baSet(parseFloat(baRange.value)||0)});
   baSet(50);
 }
