@@ -2155,13 +2155,37 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
 }
 @media(prefers-reduced-motion:reduce){.header-cta{transition:none}}
 
+/* HEADER CENTRE LINKS — desktop only (user: header khaali lag raha
+   tha, centre mein 3 most important links, sirf desktop ke liye).
+   Services / Transformations / Process sit truly centred in the
+   glass pill; ivory tracked caps to match the CTA, champagne on
+   hover with a hairline underline that grows from the centre.
+   Hidden on tablet and below so the pill stays logo + CTA + bars. */
+.hero-top{position:relative}
+.header-links{display:none}
+@media(min-width:1025px){
+  .header-links{display:flex;align-items:center;gap:34px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .header-links a{position:relative;padding:8px 2px;font-family:"Lato",sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-decoration:none;color:#F4EFE6;transition:color .3s ease}
+  .header-links a::after{content:"";position:absolute;left:50%;bottom:2px;width:0;height:1px;background:#C9A46A;transform:translateX(-50%);transition:width .35s cubic-bezier(.44,0,0,1)}
+  .header-links a:hover,.header-links a:focus-visible{color:#C9A46A;outline:none}
+  .header-links a:hover::after,.header-links a:focus-visible::after{width:100%}
+  .header-links a.is-active{color:#C9A46A}
+  .header-links a.is-active::after{width:100%}
+}
+@media(min-width:1025px) and (max-width:1199.98px){
+  .header-links{gap:26px}
+  .header-links a{font-size:11.5px;letter-spacing:.11em}
+}
+@media(prefers-reduced-motion:reduce){.header-links a,.header-links a::after{transition:none}}
+
+
 </style>
 </head>
 <body>
 <header class="hero aa-site-header" id="home">
   <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.svg"><source src="assets/hero-video.mp4.b64" type="video/mp4"></video>
   <div class="menu" id="menu" aria-hidden="true"><div class="menu-inner"><div class="menu-media"><img src="assets/ba-after.svg" alt="Warm luxury interior"></div><nav class="aa-main-nav" aria-label="Menu"><a href="./">Home</a><a href="about/">About</a><a href="services/">Services</a><a href="transformations/">Transformations</a><a href="process/">Process</a><a href="insights/">Insights</a><a href="contact/">Contact</a></nav></div></div>
-  <div class="hero-top"><a class="logo aa-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo-img" src="assets/logo.svg" alt="AA Signature Homes — Design, Build, Transform" width="640" height="442" fetchpriority="high"></a><div class="hero-top-actions"><a class="header-cta" href="contact/">Book a Consultation</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div>
+  <div class="hero-top"><a class="logo aa-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo-img" src="assets/logo.svg" alt="AA Signature Homes — Design, Build, Transform" width="640" height="442" fetchpriority="high"></a><nav class="header-links" aria-label="Primary"><a href="services/">Services</a><a href="transformations/">Transformations</a><a href="process/">Process</a></nav><div class="hero-top-actions"><a class="header-cta" href="contact/">Book a Consultation</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div>
   <div class="hero-content"><div><p class="hero-descriptor">DESIGN • BUILD • TRANSFORM</p><h1 aria-label="Your Home. Reimagined. Designed. Transformed."><span class="line">Your Home.</span><span class="line org">Reimagined. Designed.</span><span class="line">Transformed.</span></h1><p class="hero-sub">From thoughtful design to exceptional finishing, AA Signature Homes brings your home transformation together under one experienced team.</p></div><div class="hero-actions"><a class="btn hero-cta js-cta" href="contact/"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Discuss Your Project</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a><a class="btn hero-cta js-cta" href="transformations/"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Explore Our Work</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a></div></div>
 </header>
 <main class="aa-main">
@@ -3381,5 +3405,17 @@ if(vid){vid.addEventListener('loadedmetadata',function(){if(ST)ST.refresh()})}
   }
 })();
 </script>
-<script>fetch("assets/hero-video.mp4.b64").then(r=>r.text()).then(t=>{var b=atob(t.replace(/\s/g,"")),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);var v=document.querySelector("video");if(v){v.src=URL.createObjectURL(new Blob([a],{type:"video/mp4"}));v.load();v.play().catch(()=>{})}}).catch(()=>{})</script></body>
+<script>fetch("assets/hero-video.mp4.b64").then(r=>r.text()).then(t=>{var b=atob(t.replace(/\s/g,"")),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);var v=document.querySelector("video");if(v){v.src=URL.createObjectURL(new Blob([a],{type:"video/mp4"}));v.load();v.play().catch(()=>{})}}).catch(()=>{})</script><script>
+/* Header centre links: mark the current page active (champagne +
+   underline) by comparing each link's resolved path with the URL,
+   so the same header works at any clean-URL page depth. */
+(function(){
+  var here=location.pathname.replace(/index\.html$/,'');
+  document.querySelectorAll('.header-links a').forEach(function(a){
+    var target=new URL(a.getAttribute('href'),location.href).pathname.replace(/index\.html$/,'');
+    if(target===here){a.classList.add('is-active');a.setAttribute('aria-current','page')}
+  });
+})();
+</script>
+</body>
 </html>
