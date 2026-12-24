@@ -2109,13 +2109,59 @@ h1,h2,h3,h4,.about-heading,.svc-heading,.proj-heading,.hww-heading,.why-heading,
   .enquiry-contact a{font-size:15.5px}
 }
 
+/* HEADER D — FLOATING GLASS PILL (user pick from the header-options
+   board, with his changes: menu bars bilkul waisay hi, phone number
+   header se remove, Book a Consultation button bars ke saath).
+   The old phone-left / logo-centre / burger-right row becomes one
+   dark glass pill floating over the hero video: logo left, gold
+   Book a Consultation pill + the existing ivory burger circle
+   (50px, three bars, same morph) grouped at the right. No inline
+   nav links — the full-screen menu opens exactly as before, with
+   the pill staying above it. Menu content top padding grows so
+   nothing slides under the pill. */
+.hero-top{display:flex;align-items:center;gap:16px;width:min(1240px,calc(100% - 40px));max-width:none;margin:18px auto 0;padding:10px 12px 10px 28px;border-radius:999px;background:rgba(11,8,5,.55);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(201,164,106,.38);box-shadow:0 24px 60px rgba(11,8,5,.42),inset 0 1px 0 rgba(244,239,230,.14)}
+.hero-top .logo{grid-column:auto;flex:none}
+.hero-top .aa-logo-img{width:104px}
+.hero-top-actions{display:flex;align-items:center;gap:12px;margin-left:auto;flex:none}
+.header-cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:#C9A46A;color:#171410;font-family:"Lato",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-decoration:none;transition:background .3s ease,color .3s ease}
+.header-cta:hover,.header-cta:focus-visible{background:#F4EFE6;color:#171410;outline:none}
+.header-cta:focus-visible{box-shadow:0 0 0 2px rgba(11,8,5,.55),0 0 0 4px #C9A46A}
+.hero-top .burger{grid-column:auto;justify-self:auto;flex:none}
+.hero-top .burger:focus-visible{outline:2px solid #C9A46A;outline-offset:3px}
+.hero-content{height:calc(100% - 110px)}
+.menu-inner{padding-top:134px}
+@media(min-width:768px) and (max-width:1199.98px){
+  .menu-inner{padding-top:130px}
+}
+@media(max-width:767.98px){
+  .hero-top{width:calc(100% - 24px);margin-top:12px;padding:8px 8px 8px 18px;gap:10px}
+  .hero-top .aa-logo-img{width:76px}
+  .hero-top-actions{gap:9px}
+  .header-cta{min-height:46px;padding:0 18px;font-size:11px;letter-spacing:.1em}
+  .hero-content{height:auto}
+  .menu-inner{padding-top:104px}
+}
+@media(max-width:430px){
+  .hero-top{padding-left:15px;gap:8px}
+  .hero-top .aa-logo-img{width:66px}
+  .hero-top-actions{gap:8px}
+  .header-cta{padding:0 14px;font-size:10.5px;letter-spacing:.07em}
+}
+@media(max-width:359.98px){
+  .hero-top{width:calc(100% - 16px);padding-left:12px;gap:6px}
+  .hero-top .aa-logo-img{width:56px}
+  .hero-top-actions{gap:7px}
+  .header-cta{min-height:44px;padding:0 11px;font-size:9.5px;letter-spacing:.05em}
+}
+@media(prefers-reduced-motion:reduce){.header-cta{transition:none}}
+
 </style>
 </head>
 <body>
 <header class="hero aa-site-header" id="home">
   <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.svg"><source src="assets/hero-video.mp4.b64" type="video/mp4"></video>
   <div class="menu" id="menu" aria-hidden="true"><div class="menu-inner"><div class="menu-media"><img src="assets/ba-after.svg" alt="Warm luxury interior"></div><nav class="aa-main-nav" aria-label="Menu"><a href="./">Home</a><a href="about/">About</a><a href="services/">Services</a><a href="transformations/">Transformations</a><a href="process/">Process</a><a href="insights/">Insights</a><a href="contact/">Contact</a></nav></div></div>
-  <div class="hero-top"><a class="phone" href="tel:+442079460018" style="opacity:.9;text-decoration:none">020 7946 0018</a><a class="logo aa-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo-img" src="assets/logo.svg" alt="AA Signature Homes — Design, Build, Transform" width="640" height="442" fetchpriority="high"></a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
+  <div class="hero-top"><a class="logo aa-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo-img" src="assets/logo.svg" alt="AA Signature Homes — Design, Build, Transform" width="640" height="442" fetchpriority="high"></a><div class="hero-top-actions"><a class="header-cta" href="contact/">Book a Consultation</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div>
   <div class="hero-content"><div><p class="hero-descriptor">DESIGN • BUILD • TRANSFORM</p><h1 aria-label="Your Home. Reimagined. Designed. Transformed."><span class="line">Your Home.</span><span class="line org">Reimagined. Designed.</span><span class="line">Transformed.</span></h1><p class="hero-sub">From thoughtful design to exceptional finishing, AA Signature Homes brings your home transformation together under one experienced team.</p></div><div class="hero-actions"><a class="btn hero-cta js-cta" href="contact/"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Discuss Your Project</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a><a class="btn hero-cta js-cta" href="transformations/"><span class="cta-fill" aria-hidden="true"><span class="cta-fill-inner"></span></span><span class="txt">Explore Our Work</span><span class="arr"><span class="arrow-wrap"><svg class="arw arw-w" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg><svg class="arw arw-b" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1 1)"><path d="M 0 23.935 L 23.5 0 M 23.5 0 L 5.875 0 M 23.5 0 L 23.5 17.951"/></g></svg></span></span></a></div></div>
 </header>
 <main class="aa-main">
