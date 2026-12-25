@@ -2444,32 +2444,60 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .btn.js-cta.hero-cta-discuss:hover .cta-fill-inner,.btn.js-cta.hero-cta-discuss:focus .cta-fill-inner,.btn.js-cta.hero-cta-discuss:focus-visible .cta-fill-inner{background:#C9A46A;border-radius:10px}
 .btn.js-cta.hero-cta-discuss:hover .arr,.btn.js-cta.hero-cta-discuss:focus .arr,.btn.js-cta.hero-cta-discuss:focus-visible .arr{background:transparent}
 
-/* MENU LINKS GRID + PADDING (user: menu dropdown mein menu links
-   mein thori padding do aur grid bana do links ka). The single
-   oversized column becomes a balanced 2-column grid of padded
-   link tiles — subtle ivory tint, champagne hairline, 16px
-   radius, generous padding around every label. "Transformations"
-   (the one long word) spans both columns as a wide tile with
-   dense flow filling Process beside Services, so the grid stays
-   4 even rows with no empty cell and no word ever clips:
-   Home/About, Services/Process, Transformations, Insights/Contact.
-   Hover/focus: gold tint fill, gold border + label, 2px lift.
-   Type steps down from the old display size to fit the columns
-   (clamp scales with vw so tablet columns fit too); image column,
-   panel animation and header are untouched. Mobile keeps the
-   same 2-column grid under the shorter image strip — tiles at
-   clamp(23px,6.4vw,28px) so "Transformations" fits its wide tile
-   and every other word fits its half column down to 320px. */
-.menu nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:14px;align-content:center;align-items:stretch}
-.menu a{padding:18px 22px;min-height:78px;border:1px solid rgba(201,164,106,.24);border-radius:16px;background:rgba(244,239,230,.035);font-size:clamp(24px,2.7vw,40px);line-height:1.15;transition:color .3s ease,background-color .3s ease,border-color .3s ease,transform .3s ease}
+/* MENU LINKS — CLEAN GRID WITH ICONS, NO CELLS (user: dropdown
+   menu items ko cells q bana diya hai; inky sath related icons
+   b use kro, professional SVG, CSS se na banana). The boxed
+   tiles are gone: no border, no background, no cell. Links sit
+   in the same balanced 2-column grid with generous padding,
+   each led by a related Lucide-style inline SVG icon (house,
+   users, hammer, refresh, list-checks, lightbulb, mail) drawn
+   as real SVG paths — champagne stroke, no box around it.
+   "Transformations" spans both columns with dense flow filling
+   Process beside Services: Home/About, Services/Process,
+   Transformations, Insights/Contact. Hover/focus: label and
+   icon turn gold and ease 4px right. Mobile keeps the grid
+   under the image strip, type/icon stepped down so every word
+   plus its icon fits its half column down to 320px. */
+.menu nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:6px 28px;align-content:center;align-items:center}
+.menu a{display:flex;align-items:center;gap:16px;padding:16px 6px;border:0;border-radius:0;background:transparent;font-size:clamp(23px,2.5vw,37px);line-height:1.15;transition:color .3s ease,transform .3s ease}
+.menu a svg{flex:none;width:27px;height:27px;color:#C9A46A;transition:color .3s ease,transform .3s ease}
 .menu a:nth-child(4){grid-column:1/-1}
-.menu a:hover,.menu a:focus-visible{color:#C9A46A;background:rgba(201,164,106,.14);border-color:rgba(201,164,106,.65);transform:translateY(-2px)}
-.menu a:focus-visible{outline:2px solid #C9A46A;outline-offset:3px}
+.menu a:hover,.menu a:focus-visible{color:#C9A46A;background:transparent;transform:translateX(4px)}
+.menu a:hover svg,.menu a:focus-visible svg{color:#E4D3AE}
+.menu a:focus-visible{outline:2px solid #C9A46A;outline-offset:3px;border-radius:4px}
 @media(max-width:767.98px){
-  .menu nav{flex:1 0 auto;align-content:center;gap:10px}
-  .menu a{padding:14px 16px;min-height:60px;border-radius:14px;font-size:clamp(23px,6.4vw,28px);line-height:1.15}
+  .menu nav{flex:1 0 auto;align-content:center;gap:2px 14px}
+  .menu a{gap:11px;padding:13px 2px;font-size:clamp(20px,5.9vw,26px);line-height:1.15}
+  .menu a svg{width:22px;height:22px}
 }
-@media(prefers-reduced-motion:reduce){.menu a{transition:none}.menu a:hover,.menu a:focus-visible{transform:none}}
+@media(prefers-reduced-motion:reduce){.menu a,.menu a svg{transition:none}.menu a:hover,.menu a:focus-visible{transform:none}}
+
+/* ONE HOME / ONE VISION CARDS — NEW PREMIUM STYLE (user: number
+   + lines top se remove, completely different premium style,
+   icon-led, no double box, new copy). The dark boxed cards with
+   the 01/02 index, rule and tag row are replaced by light ivory
+   editorial panels: borderless, soft shadow, a large bare
+   champagne SVG icon leading (no chip, no inner frame), serif
+   title with italic gold accent, fresh copy. Content group is
+   centred so neither card carries an empty void. */
+.counter-card,.counter-card:first-child,.counter-card:last-child{background:radial-gradient(340px 200px at 92% -12%,rgba(201,164,106,.30),rgba(201,164,106,0) 64%),linear-gradient(155deg,#FCF8EF 0%,#F3E9D3 100%);border:0;border-radius:24px;box-shadow:0 24px 50px rgba(58,44,24,.14);padding:34px 32px;justify-content:center}
+.counter-card .phil-ic{width:auto;height:auto;background:none;border:0;border-radius:0;box-shadow:none;color:#A9823F}
+.counter-card .phil-body{margin-top:24px;padding-top:0}
+.counter-card .philosophy-num,.counter-card:first-child .philosophy-num,.counter-card:last-child .philosophy-num{color:#1C140D}
+.counter-card em{color:#A9823F}
+.counter-card .counter-label,.counter-card:first-child .counter-label,.counter-card:last-child .counter-label{color:#554A38;max-width:330px}
+@media(max-width:767.98px){
+  .counter-card,.counter-card:first-child,.counter-card:last-child{padding:28px 24px}
+  .counter-card .phil-body{margin-top:20px}
+  .counter-card .counter-label,.counter-card:last-child .counter-label{max-width:none}
+}
+
+/* SERVICES CARD IMAGES — SQUARE BOTTOM (user: image cards ki
+   images ka bottom radius remove). Top corners keep the card's
+   20px radius; bottom corners square so the image meets the
+   text panel flush. Wrapper and img both, hover zoom clipped
+   by the wrapper as before. */
+.svc-card .svc-imgwrap,.svc-card .svc-img{border-radius:20px 20px 0 0}
 
 /* HERO CTAs EQUAL SIZE (user: hero CTAs same size width+height
    both desktop mobile). See Our Work and Discuss Your Project
@@ -2674,7 +2702,7 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 </head>
 <body>
 <header class="page-head aa-site-header" id="top">
-  <div class="menu" id="menu" aria-hidden="true"><div class="menu-inner"><div class="menu-media"><img src="../assets/ba-after.svg" alt="Warm luxury interior"></div><nav class="aa-main-nav" aria-label="Menu"><a href="../">Home</a><a href="../about/">About</a><a href="../services/">Services</a><a href="../transformations/">Transformations</a><a href="../process/">Process</a><a href="../insights/">Insights</a><a href="../contact/">Contact</a></nav></div></div>
+  <div class="menu" id="menu" aria-hidden="true"><div class="menu-inner"><div class="menu-media"><img src="../assets/ba-after.svg" alt="Warm luxury interior"></div><nav class="aa-main-nav" aria-label="Menu"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a><a href="../about/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>About</span></a><a href="../services/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg><span>Services</span></a><a href="../transformations/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Transformations</span></a><a href="../process/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg><span>Process</span></a><a href="../insights/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Insights</span></a><a href="../contact/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a></nav></div></div>
   <div class="hero-top"><a class="logo aa-logo" href="../" aria-label="AA Signature Homes — home"><img class="aa-logo-img" src="../assets/logo.svg" alt="AA Signature Homes — Design, Build, Transform" width="640" height="442" fetchpriority="high"></a><nav class="header-links" aria-label="Primary"><a href="../services/">Services</a><a href="../transformations/">Transformations</a><a href="../process/">Process</a></nav><div class="hero-top-actions"><a class="header-cta" href="#enquiry">Book a Consultation</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div>
   <div class="page-intro"><p class="page-eyebrow">Contact</p><h1>Tell us about <em>your plans.</em></h1><p class="page-sub">Share a few details below, or call and email us directly — we’ll arrange your consultation from there.</p></div>
 </header>
