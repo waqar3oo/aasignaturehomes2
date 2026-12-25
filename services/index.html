@@ -2698,6 +2698,71 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
   .foot-contact{grid-column:1/-1}
   .foot-videowrap{grid-column:1/-1;height:200px}
 }
+
+/* DESKTOP RESTORE — mobile-only changes scoped back to mobile
+   (user: jo changes mobile only thi wo desktop mein bhi kar di).
+   Audited every recent mobile request against desktop and found
+   four leaks where a mobile treatment had been written globally:
+   (1) menu links — the padded 2-column icon grid replaced the
+   desktop oversized single-column list; (2) hero CTAs — the
+   equal 264px footprint replaced the desktop auto-width pills;
+   (3) About CTA — centred under the heading instead of its
+   original place beside the heading; (4) footer — the balanced
+   4-column grid replaced the original links-left /
+   contact-and-image-right row. Each is restored below at
+   min-width:768px to its original desktop values; the mobile
+   treatments (menu icon grid, equal hero CTAs side-by-side-when-
+   they-fit, section CTAs after the cards centred, blog swiper
+   with dots, footer balanced grid, copyright + socials row)
+   stay exactly as they are inside their max-width:767.98px
+   blocks. Blog desktop is also pinned explicitly: featured +
+   list grid, no dots, no excerpt/read-more. Section titles
+   stay centred at every width (that request had no mobile
+   qualifier); only the About CTA returns beside its heading. */
+@media(min-width:768px){
+  /* Menu — original desktop: image left, oversized links right,
+     single column, no icons, no grid cells, colour-only hover. */
+  .menu nav{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+  .menu a{gap:0;padding:2px 0;font-size:clamp(38px,min(5.6vw,10vh),84px);line-height:1.12;transition:color .3s ease}
+  .menu a svg{display:none}
+  .menu a:nth-child(4){grid-column:auto}
+  .menu a:hover,.menu a:focus-visible{transform:none}
+  /* Hero CTAs — original desktop: auto-width pills sized to
+     their labels, side by side on the right of the headline. */
+  .hero-actions{flex-direction:row;flex-wrap:nowrap;justify-content:flex-end;align-items:center;width:auto;margin-left:auto}
+  .hero-actions .btn.js-cta{flex:none;width:auto;max-width:none;height:64px;min-height:64px;justify-content:center;padding:4px 4px 4px 16px}
+  /* About CTA — original desktop position: right of the heading,
+     bottom-aligned with it (centred heading keeps its space). */
+  .about-titlebtn{flex-direction:row;align-items:flex-end;gap:48px}
+  .about-heading{flex:1 1 auto;min-width:0}
+  .about-cta{flex:none}
+  /* Blog — desktop grid only; swiper, dots, excerpt and
+     read-more are mobile-only. */
+  .blog-grid{display:grid;grid-template-columns:44fr 56fr;gap:24px;width:100%;margin:0;padding:0;overflow:visible}
+  .blog-list{display:flex;flex-direction:column;gap:20px}
+  .blog-excerpt,.blog-readmore,.blog-dots{display:none}
+  /* Footer — original desktop row: Main Pages + Quick Links
+     left, contact + interior image right, no Contact heading,
+     copyright left with socials right. */
+  .foot-items{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:0}
+  .foot-links{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:64px;flex:1 0 0;width:100%}
+  .foot-cv{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-end;gap:12px;flex:1 0 0;width:100%}
+  .foot-col{width:min-content}
+  .foot-contact{width:min-content;justify-content:center;gap:8px}
+  .foot-contact .foot-h{display:none}
+  .foot-videowrap{width:302px;height:192px;flex:none}
+}
+@media(min-width:768px) and (max-width:1199.98px){
+  .menu a{font-size:clamp(36px,min(6vw,9vh),64px)}
+  .blog-grid{grid-template-columns:1fr}
+  .foot-cv{flex-direction:column;align-items:flex-end}
+}
+@media(min-width:768px) and (max-width:1023.98px){
+  /* Narrow tablet keeps its stacked About title row (pinned
+     heading lines need the width); CTA below the heading,
+     centred with the title — never after the cards. */
+  .about-titlebtn{flex-direction:column;align-items:center;gap:24px}
+}
 </style>
 </head>
 <body>
